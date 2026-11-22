@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI導入設計 | hovvy</title>
+    <meta name="description" content="ツール導入ではなく、業務構造の再設計を。中小企業のためのエージェント型AI導入設計・業務フロー再定義を支援するhovvy法人向けコンサルティングページです。">
+    <link rel="icon" href="images/hovvy.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RSWT4WN814"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-RSWT4WN814');
+    </script>
+    <style>
+        :root {
+            --navy-deep: #0B1120;
+            --navy-surface: #0F172A;
+            --navy-elevated: #162033;
+            --off-white: #F8FAFC;
+            --white: #FFFFFF;
+            --ink-primary: #0F172A;
+            --ink-secondary: #475569;
+            --ink-muted: #94A3B8;
+            --accent: #FF6600;
+            --border-dark: rgba(255, 255, 255, 0.12);
+            --border-light: rgba(15, 23, 42, 0.1);
+            --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--navy-deep);
+            color: var(--white);
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        /* =========================================
+           Minimal Editorial Header
+        ========================================= */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 22px 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background-color 0.4s var(--ease-editorial), padding 0.4s var(--ease-editorial), border-color 0.4s var(--ease-editorial);
+            border-bottom: 1px solid transparent;
+        }
+
+        .site-header.scrolled {
+            background-color: rgba(11, 17, 32, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            padding: 16px 48px;
+            border-bottom-color: var(--border-dark);
+        }
+
+        .brand-mark {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 0.78rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 500;
+        }
+
+        .brand-mark img {
+            height: 28px;
+            width: auto;
+            filter: brightness(0) invert(1);
+            opacity: 0.95;
+        }
+
+        .brand-divider {
+            width: 1px;
+            height: 16px;
+            background: rgba(255, 255, 255, 0.28);
+        }
+
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+        }
+
+        .header-nav a {
+            font-size: 0.82rem;
+            font-weight: 400;
+            letter-spacing: 0.08em;
+            color: rgba(255, 255, 255, 0.78);
+            transition: color 0.25s ease;
+            position: relative;
+        }
+
+        .header-nav a:hover {
+            color: var(--white);
+        }
+
+        .header-nav .nav-cta {
+            padding: 9px 22px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: var(--white);
+            letter-spacing: 0.1em;
+            transition: border-color 0.3s ease, background-color 0.3s ease;
+        }
+
+        .header-nav .nav-cta:hover {
+            border-color: var(--accent);
+            background-color: var(--accent);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            width: 28px;
+            height: 20px;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 1002;
+        }
+
+        .mobile-toggle span {
+            display: block;
+            width: 100%;
+            height: 1.5px;
+            background: var(--white);
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .mobile-toggle.active span:nth-child(1) {
+            transform: translateY(9px) rotate(45deg);
+        }
+
+        .mobile-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-toggle.active span:nth-child(3) {
+            transform: translateY(-9px) rotate(-45deg);
+        }
+
+        .mobile-drawer {
+            position: fixed;
+            inset: 0;
+            background: rgba(11, 17, 32, 0.97);
+            backdrop-filter: blur(18px);
+            z-index: 1001;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 32px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s var(--ease-editorial);
+        }
+
+        .mobile-drawer.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .mobile-drawer a {
+            font-size: 1.2rem;
+            letter-spacing: 0.14em;
+            color: rgba(255, 255, 255, 0.88);
+            font-weight: 300;
+        }
+
+        /* =========================================
+           Section 01 | Full-Bleed Hero Slider
+        ========================================= */
+        .hero-slider {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            min-height: 640px;
+            background-color: var(--navy-deep);
+            overflow: hidden;
+        }
+
+        .hero-slides {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1.1s var(--ease-editorial), visibility 1.1s var(--ease-editorial);
+            z-index: 1;
+        }
+
+        .hero-slide.is-active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 2;
+        }
+
+        .hero-slide-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            transform: scale(1.06);
+            transition: transform 7s ease-out;
+        }
+
+        .hero-slide.is-active .hero-slide-bg {
+            transform: scale(1);
+        }
+
+        .hero-slide-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                105deg,
+                rgba(11, 17, 32, 0.84) 0%,
+                rgba(11, 17, 32, 0.56) 55%,
+                rgba(11, 17, 32, 0.35) 100%
+            );
+        }
+
+        .hero-slide-inner {
+            position: relative;
+            z-index: 3;
+            max-width: 1280px;
+            height: 100%;
+            margin: 0 auto;
+            padding: 0 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero-copy {
+            max-width: 780px;
+            transform: translateY(18px);
+            opacity: 0;
+            transition: transform 0.9s var(--ease-editorial) 0.15s, opacity 0.9s var(--ease-editorial) 0.15s;
+        }
+
+        .hero-slide.is-active .hero-copy {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.72);
+            margin-bottom: 24px;
+        }
+
+        .hero-eyebrow::before {
+            content: '';
+            display: inline-block;
+            width: 24px;
+            height: 1px;
+            background-color: var(--accent);
+        }
+
+        .hero-headline {
+            font-size: clamp(2rem, 4.1vw, 3.55rem);
+            font-weight: 400;
+            line-height: 1.32;
+            letter-spacing: -0.015em;
+            color: var(--white);
+            margin-bottom: 22px;
+        }
+
+        .hero-subline {
+            font-size: clamp(0.98rem, 1.3vw, 1.15rem);
+            font-weight: 300;
+            color: rgba(248, 250, 252, 0.78);
+            letter-spacing: 0.04em;
+        }
+
+        /* Hero Controls & Progress Bar */
+        .hero-controls {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 44px;
+            z-index: 10;
+        }
+
+        .hero-controls-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 48px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 32px;
+        }
+
+        .hero-indicators {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(120px, 210px));
+            gap: 24px;
+        }
+
+        .hero-indicator {
+            background: none;
+            border: none;
+            text-align: left;
+            cursor: pointer;
+            padding: 0 0 12px 0;
+            color: rgba(255, 255, 255, 0.45);
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .hero-indicator:hover,
+        .hero-indicator.is-active {
+            color: var(--white);
+        }
+
+        .hero-indicator-num {
+            display: block;
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            margin-bottom: 6px;
+        }
+
+        .hero-indicator-label {
+            display: block;
+            font-size: 0.76rem;
+            font-weight: 400;
+            letter-spacing: 0.08em;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .hero-progress-track {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 1.5px;
+            background: rgba(255, 255, 255, 0.18);
+            overflow: hidden;
+        }
+
+        .hero-progress-fill {
+            width: 0%;
+            height: 100%;
+            background: var(--accent);
+        }
+
+        .hero-indicator.is-active .hero-progress-fill {
+            animation: slideProgress 6.5s linear forwards;
+        }
+
+        @keyframes slideProgress {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
+
+        .hero-arrows {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hero-arrow {
+            width: 44px;
+            height: 44px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(11, 17, 32, 0.35);
+            color: var(--white);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: border-color 0.25s ease, background-color 0.25s ease;
+        }
+
+        .hero-arrow:hover {
+            border-color: var(--white);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* =========================================
+           Section 02 | Capabilities (Split Interactive)
+        ========================================= */
+        .capabilities-section {
+            background-color: var(--off-white);
+            color: var(--ink-primary);
+            padding: 136px 48px;
+        }
+
+        .section-shell {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.26em;
+            text-transform: uppercase;
+            color: var(--ink-secondary);
+            margin-bottom: 56px;
+        }
+
+        .section-kicker::before {
+            content: '';
+            display: inline-block;
+            width: 24px;
+            height: 1px;
+            background-color: var(--accent);
+        }
+
+        .capabilities-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 72px;
+            align-items: start;
+        }
+
+        .capabilities-list {
+            display: flex;
+            flex-direction: column;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .capability-item {
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: none;
+            border-bottom: 1px solid var(--border-light);
+            padding: 34px 0 34px 24px;
+            cursor: pointer;
+            position: relative;
+            transition: opacity 0.3s ease;
+            color: var(--ink-primary);
+            font-family: inherit;
+        }
+
+        .capability-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: var(--accent);
+            transform: scaleY(0);
+            transform-origin: top;
+            transition: transform 0.4s var(--ease-editorial);
+        }
+
+        .capability-item.is-active::before {
+            transform: scaleY(1);
+        }
+
+        .capability-item:not(.is-active) {
+            opacity: 0.48;
+        }
+
+        .capability-item:hover {
+            opacity: 1;
+        }
+
+        .capability-en {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--ink-secondary);
+            margin-bottom: 10px;
+        }
+
+        .capability-item.is-active .capability-en {
+            color: var(--accent);
+        }
+
+        .capability-ja {
+            display: block;
+            font-size: clamp(1.35rem, 2vw, 1.75rem);
+            font-weight: 400;
+            letter-spacing: -0.01em;
+            line-height: 1.35;
+        }
+
+        /* Mobile inline detail (hidden on desktop) */
+        .capability-mobile-panel {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .capabilities-stage {
+            position: sticky;
+            top: 120px;
+        }
+
+        .stage-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            background-color: var(--navy-surface);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .stage-image {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transform: scale(1.03);
+            transition: opacity 0.65s var(--ease-editorial), transform 0.8s var(--ease-editorial);
+        }
+
+        .stage-image.is-active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .stage-captions {
+            position: relative;
+            min-height: 72px;
+        }
+
+        .stage-caption {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.45s var(--ease-editorial), transform 0.45s var(--ease-editorial);
+            pointer-events: none;
+            font-size: 1.05rem;
+            font-weight: 400;
+            line-height: 1.85;
+            color: var(--ink-secondary);
+        }
+
+        .stage-caption.is-active {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        /* =========================================
+           Section 03 | Insights (YouTube Featured)
+        ========================================= */
+        .insights-section {
+            background-color: var(--white);
+            color: var(--ink-primary);
+            padding: 120px 48px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .insight-feature {
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            gap: 64px;
+            align-items: center;
+            background-color: var(--navy-deep);
+            color: var(--white);
+            overflow: hidden;
+        }
+
+        .insight-visual {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            background-color: var(--navy-surface);
+        }
+
+        .insight-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s var(--ease-editorial);
+        }
+
+        .insight-feature:hover .insight-visual img {
+            transform: scale(1.03);
+        }
+
+        .insight-visual::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(11, 17, 32, 0.18) 0%, rgba(11, 17, 32, 0.05) 100%);
+        }
+
+        .insight-play-badge {
+            position: absolute;
+            left: 32px;
+            bottom: 28px;
+            z-index: 2;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.72rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.9);
+            padding: 8px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            background: rgba(11, 17, 32, 0.65);
+            backdrop-filter: blur(8px);
+        }
+
+        .insight-play-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        .insight-body {
+            padding: 48px 56px 48px 0;
+        }
+
+        .insight-tag {
+            font-size: 0.72rem;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+            margin-bottom: 20px;
+        }
+
+        .insight-title {
+            font-size: clamp(1.4rem, 2.2vw, 1.95rem);
+            font-weight: 400;
+            line-height: 1.45;
+            margin-bottom: 18px;
+            color: var(--white);
+        }
+
+        .insight-desc {
+            font-size: 0.96rem;
+            font-weight: 300;
+            color: rgba(248, 250, 252, 0.72);
+            margin-bottom: 36px;
+            line-height: 1.8;
+        }
+
+        .insight-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            color: var(--white);
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+            transition: border-color 0.3s ease, gap 0.3s ease;
+        }
+
+        .insight-link:hover {
+            border-color: var(--accent);
+            gap: 18px;
+        }
+
+        /* =========================================
+           Section 04 | Contact (Quiet Closing)
+        ========================================= */
+        .closing-section {
+            position: relative;
+            background-color: var(--navy-deep);
+            color: var(--white);
+            padding: 152px 48px 136px;
+            overflow: hidden;
+        }
+
+        .closing-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('images/ai_design/hero_01.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.14;
+            filter: grayscale(100%);
+        }
+
+        .closing-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .closing-headline {
+            font-size: clamp(1.9rem, 3.6vw, 3.1rem);
+            font-weight: 300;
+            letter-spacing: -0.01em;
+            margin-bottom: 44px;
+            color: var(--white);
+        }
+
+        .closing-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            padding: 18px 42px;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            font-size: 0.92rem;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            color: var(--white);
+            transition: background-color 0.35s var(--ease-editorial), border-color 0.35s var(--ease-editorial), gap 0.35s var(--ease-editorial);
+        }
+
+        .closing-btn:hover {
+            background-color: var(--accent);
+            border-color: var(--accent);
+            gap: 24px;
+        }
+
+        /* Minimal Footer */
+        .site-footer {
+            background-color: #070B14;
+            border-top: 1px solid var(--border-dark);
+            padding: 36px 48px;
+            color: var(--ink-muted);
+            font-size: 0.8rem;
+        }
+
+        .footer-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-nav {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        .footer-nav a {
+            color: rgba(255, 255, 255, 0.65);
+            transition: color 0.25s ease;
+        }
+
+        .footer-nav a:hover {
+            color: var(--white);
+        }
+
+        /* =========================================
+           Responsive (Tablet & Mobile)
+        ========================================= */
+        @media (max-width: 960px) {
+            .site-header,
+            .site-header.scrolled {
+                padding: 16px 24px;
+            }
+
+            .header-nav {
+                display: none;
+            }
+
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .hero-slide-inner,
+            .hero-controls-inner {
+                padding: 0 24px;
+            }
+
+            .hero-indicators {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 12px;
+                flex: 1;
+            }
+
+            .hero-indicator-label {
+                display: none;
+            }
+
+            .hero-arrows {
+                display: none;
+            }
+
+            .capabilities-section {
+                padding: 88px 24px;
+            }
+
+            .capabilities-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .capabilities-stage {
+                display: none;
+            }
+
+            .capability-item {
+                padding: 26px 0 26px 18px;
+                opacity: 1 !important;
+            }
+
+            .capability-item.is-active .capability-mobile-panel {
+                display: block;
+            }
+
+            .capability-mobile-panel img {
+                width: 100%;
+                aspect-ratio: 16 / 10;
+                object-fit: cover;
+                margin-bottom: 14px;
+            }
+
+            .capability-mobile-panel p {
+                font-size: 0.94rem;
+                color: var(--ink-secondary);
+                line-height: 1.75;
+            }
+
+            .insights-section {
+                padding: 80px 24px;
+            }
+
+            .insight-feature {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .insight-body {
+                padding: 32px 24px 36px;
+            }
+
+            .closing-section {
+                padding: 104px 24px;
+            }
+
+            .site-footer {
+                padding: 32px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header" id="siteHeader">
+        <a href="index.html" class="brand-mark" aria-label="hovvy トップへ">
+            <img src="images/hovvy.png" alt="hovvy">
+            <span class="brand-divider"></span>
+            <span>AI Design</span>
+        </a>
+        <nav class="header-nav" aria-label="メインナビゲーション">
+            <a href="#capabilities">Capabilities</a>
+            <a href="#insights">Insights</a>
+            <a href="about.html">About</a>
+            <a href="contact.html" class="nav-cta">Contact Us</a>
+        </nav>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="メニューを開く">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+        <a href="#capabilities">Capabilities</a>
+        <a href="#insights">Insights</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="index.html">Hovvy Top</a>
+    </div>
+
+    <!-- Section 01 | Full-Bleed Hero Slider -->
+    <section class="hero-slider" aria-label="メインビジュアル">
+        <div class="hero-slides">
+            <!-- Slide 1 -->
+            <div class="hero-slide is-active" data-slide="0">
+                <div class="hero-slide-bg" style="background-image: url('images/ai_design/hero_01.jpg');"></div>
+                <div class="hero-slide-overlay"></div>
+                <div class="hero-slide-inner">
+                    <div class="hero-copy">
+                        <p class="hero-eyebrow">AI WORKFLOW ARCHITECTURE</p>
+                        <h1 class="hero-headline">ツール導入ではなく、<br>業務構造の再設計を。</h1>
+                        <p class="hero-subline">中小企業のためのエージェント型AI導入設計</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="hero-slide" data-slide="1">
+                <div class="hero-slide-bg" style="background-image: url('images/ai_design/hero_02.jpg');"></div>
+                <div class="hero-slide-overlay"></div>
+                <div class="hero-slide-inner">
+                    <div class="hero-copy">
+                        <p class="hero-eyebrow">AGENTIC OPERATIONS</p>
+                        <h2 class="hero-headline">「人の作業」から、<br>「AIと協働する組織」へ。</h2>
+                        <p class="hero-subline">全体最適と工程分解で、持続可能な業務基盤をつくる</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="hero-slide" data-slide="2">
+                <div class="hero-slide-bg" style="background-image: url('images/ai_design/hero_03.jpg');"></div>
+                <div class="hero-slide-overlay"></div>
+                <div class="hero-slide-inner">
+                    <div class="hero-copy">
+                        <p class="hero-eyebrow">INDEPENDENT DESIGN</p>
+                        <h2 class="hero-headline">特定のツールに縛られない、<br>本質的な設計。</h2>
+                        <p class="hero-subline">経営・現場・最先端AIの視点から最適解を描く</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Controls -->
+        <div class="hero-controls">
+            <div class="hero-controls-inner">
+                <div class="hero-indicators" role="tablist" aria-label="スライド切替">
+                    <button class="hero-indicator is-active" data-target="0" role="tab" aria-selected="true">
+                        <span class="hero-indicator-num">01</span>
+                        <span class="hero-indicator-label">AI Workflow Architecture</span>
+                        <span class="hero-progress-track"><span class="hero-progress-fill"></span></span>
+                    </button>
+                    <button class="hero-indicator" data-target="1" role="tab" aria-selected="false">
+                        <span class="hero-indicator-num">02</span>
+                        <span class="hero-indicator-label">Agentic Operations</span>
+                        <span class="hero-progress-track"><span class="hero-progress-fill"></span></span>
+                    </button>
+                    <button class="hero-indicator" data-target="2" role="tab" aria-selected="false">
+                        <span class="hero-indicator-num">03</span>
+                        <span class="hero-indicator-label">Independent Design</span>
+                        <span class="hero-progress-track"><span class="hero-progress-fill"></span></span>
+                    </button>
+                </div>
+                <div class="hero-arrows">
+                    <button class="hero-arrow" id="heroPrev" aria-label="前のスライド">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M19 12H5M12 19l-7-7 7-7"/>
+                        </svg>
+                    </button>
+                    <button class="hero-arrow" id="heroNext" aria-label="次のスライド">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 02 | Capabilities -->
+    <section class="capabilities-section" id="capabilities">
+        <div class="section-shell">
+            <p class="section-kicker">Capabilities</p>
+            <div class="capabilities-grid">
+                <div class="capabilities-list" role="tablist" aria-label="支援領域">
+                    <button class="capability-item is-active" data-cap="0" role="tab" aria-selected="true">
+                        <span class="capability-en">01. Workflow Architecture</span>
+                        <span class="capability-ja">業務構造の再定義</span>
+                        <div class="capability-mobile-panel">
+                            <img src="images/ai_design/cap_01.jpg" alt="業務構造の再定義">
+                            <p>既存業務を細かい工程へ分解し、人とAIの役割を全体最適で再設計します。</p>
+                        </div>
+                    </button>
+
+                    <button class="capability-item" data-cap="1" role="tab" aria-selected="false">
+                        <span class="capability-en">02. Agentic AI Design</span>
+                        <span class="capability-ja">エージェント型AI設計</span>
+                        <div class="capability-mobile-panel">
+                            <img src="images/ai_design/cap_02.jpg" alt="エージェント型AI設計">
+                            <p>単発のチャット利用を超え、業務システムと文脈が自律連携する仕組みを構築します。</p>
+                        </div>
+                    </button>
+
+                    <button class="capability-item" data-cap="2" role="tab" aria-selected="false">
+                        <span class="capability-en">03. Organization &amp; Governance</span>
+                        <span class="capability-ja">AI前提の組織設計</span>
+                        <div class="capability-mobile-panel">
+                            <img src="images/ai_design/cap_03.jpg" alt="AI前提の組織設計">
+                            <p>現場にひずみを生まない人員配置と、無理なく定着する運用体制を整えます。</p>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Right Stage (Desktop) -->
+                <div class="capabilities-stage" aria-live="polite">
+                    <div class="stage-frame">
+                        <img src="images/ai_design/cap_01.jpg" alt="Workflow Architecture" class="stage-image is-active" data-cap-img="0">
+                        <img src="images/ai_design/cap_02.jpg" alt="Agentic AI Design" class="stage-image" data-cap-img="1">
+                        <img src="images/ai_design/cap_03.jpg" alt="Organization &amp; Governance" class="stage-image" data-cap-img="2">
+                    </div>
+                    <div class="stage-captions">
+                        <p class="stage-caption is-active" data-cap-text="0">既存業務を細かい工程へ分解し、人とAIの役割を全体最適で再設計します。</p>
+                        <p class="stage-caption" data-cap-text="1">単発のチャット利用を超え、業務システムと文脈が自律連携する仕組みを構築します。</p>
+                        <p class="stage-caption" data-cap-text="2">現場にひずみを生まない人員配置と、無理なく定着する運用体制を整えます。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 03 | Insights (YouTube) -->
+    <section class="insights-section" id="insights">
+        <div class="section-shell">
+            <p class="section-kicker">Featured Insights</p>
+            <div class="insight-feature">
+                <div class="insight-visual">
+                    <img src="images/media/yt_ai_design_thumb.jpg" alt="失敗しない中小企業のAI導入設計">
+                    <span class="insight-play-badge">
+                        <span class="insight-play-dot"></span>
+                        YouTube Channel
+                    </span>
+                </div>
+                <div class="insight-body">
+                    <p class="insight-tag">Video Series</p>
+                    <h2 class="insight-title">失敗しない中小企業のAI導入設計</h2>
+                    <p class="insight-desc">ツール選定ではなく、業務構造の設計から考えるエージェント型AI導入の知見を発信しています。</p>
+                    <!-- [要URL入力：AI導入設計YouTube] 確定後、hrefを実チャンネルURLへ差し替え -->
+                    <a href="#insights" class="insight-link" data-url-placeholder="[要URL入力：AI導入設計YouTube]" title="YouTubeチャンネルURL準備中">
+                        YouTube チャンネルを見る
+                        <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 04 | Contact -->
+    <section class="closing-section" id="contact">
+        <div class="closing-bg" aria-hidden="true"></div>
+        <div class="closing-inner">
+            <h2 class="closing-headline">まずは、現状の整理から。</h2>
+            <a href="contact.html" class="closing-btn">
+                Contact Us
+                <span aria-hidden="true">→</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Minimal Footer -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <nav class="footer-nav" aria-label="フッターリンク">
+                <a href="index.html">Hovvy トップへ戻る</a>
+                <a href="about.html">会社概要（代表プロフィール）</a>
+                <a href="privacy.html">プライバシーポリシー</a>
+            </nav>
+            <p>&copy; 2026 hovvy. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // 1. Header scroll state
+            const header = document.getElementById('siteHeader');
+            const onScroll = () => {
+                if (window.scrollY > 40) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            };
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+
+            // 2. Mobile drawer
+            const mobileToggle = document.getElementById('mobileToggle');
+            const mobileDrawer = document.getElementById('mobileDrawer');
+            if (mobileToggle && mobileDrawer) {
+                mobileToggle.addEventListener('click', () => {
+                    mobileToggle.classList.toggle('active');
+                    mobileDrawer.classList.toggle('active');
+                });
+                mobileDrawer.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileToggle.classList.remove('active');
+                        mobileDrawer.classList.remove('active');
+                    });
+                });
+            }
+
+            // 3. Full-Bleed Hero Slider
+            const slides = Array.from(document.querySelectorAll('.hero-slide'));
+            const indicators = Array.from(document.querySelectorAll('.hero-indicator'));
+            const prevBtn = document.getElementById('heroPrev');
+            const nextBtn = document.getElementById('heroNext');
+            const SLIDE_INTERVAL = 6500;
+            let currentSlide = 0;
+            let timerId = null;
+
+            function goToSlide(index) {
+                const nextIndex = (index + slides.length) % slides.length;
+                slides.forEach((s, i) => s.classList.toggle('is-active', i === nextIndex));
+                indicators.forEach((btn, i) => {
+                    btn.classList.remove('is-active');
+                    btn.setAttribute('aria-selected', i === nextIndex ? 'true' : 'false');
+                    // Restart progress animation cleanly
+                    void btn.offsetWidth;
+                    if (i === nextIndex) {
+                        btn.classList.add('is-active');
+                    }
+                });
+                currentSlide = nextIndex;
+            }
+
+            function resetTimer() {
+                if (timerId) clearInterval(timerId);
+                timerId = setInterval(() => goToSlide(currentSlide + 1), SLIDE_INTERVAL);
+            }
+
+            indicators.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const target = Number(btn.dataset.target);
+                    goToSlide(target);
+                    resetTimer();
+                });
+            });
+
+            if (prevBtn) {
+                prevBtn.addEventListener('click', () => {
+                    goToSlide(currentSlide - 1);
+                    resetTimer();
+                });
+            }
+
+            if (nextBtn) {
+                nextBtn.addEventListener('click', () => {
+                    goToSlide(currentSlide + 1);
+                    resetTimer();
+                });
+            }
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') {
+                    goToSlide(currentSlide + 1);
+                    resetTimer();
+                } else if (e.key === 'ArrowLeft') {
+                    goToSlide(currentSlide - 1);
+                    resetTimer();
+                }
+            });
+
+            resetTimer();
+
+            // 4. Capabilities Split Interactive UI
+            const capButtons = Array.from(document.querySelectorAll('.capability-item'));
+            const capImages = Array.from(document.querySelectorAll('.stage-image'));
+            const capTexts = Array.from(document.querySelectorAll('.stage-caption'));
+
+            capButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const idx = Number(btn.dataset.cap);
+                    capButtons.forEach((b, i) => {
+                        b.classList.toggle('is-active', i === idx);
+                        b.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+                    });
+                    capImages.forEach((img, i) => img.classList.toggle('is-active', i === idx));
+                    capTexts.forEach((txt, i) => txt.classList.toggle('is-active', i === idx));
+                });
+            });
+        });
+    </script>
+</body>
+</html>
