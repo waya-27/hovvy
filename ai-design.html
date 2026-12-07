@@ -70,6 +70,7 @@
         }
 
         .wrap > *,
+        .hero-grid > *,
         .menu-item > *,
         .features-grid > *,
         .pricing-split > *,
@@ -151,15 +152,20 @@
         }
 
         .header-nav .nav-cta {
-            padding: 8px 18px;
-            background-color: var(--accent);
+            padding: 8px 20px;
+            background: linear-gradient(45deg, #ff6600, #ff8f00);
             color: var(--bg-white);
-            font-weight: 500;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.86rem;
+            box-shadow: 0 4px 15px rgba(255, 102, 0, 0.25);
+            transition: all 0.3s ease;
         }
 
         .header-nav .nav-cta:hover {
-            background-color: #E55A00;
             color: var(--bg-white);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 102, 0, 0.35);
         }
 
         .mobile-toggle {
@@ -220,47 +226,38 @@
         }
 
         /* =========================================
-           1. Hero
+           1. Hero (2-Column on PC)
         ========================================= */
         .hero-sec {
             background-color: var(--bg-white);
-            padding: 118px 36px 72px;
+            padding: 112px 36px 68px;
             border-bottom: 1px solid var(--line);
         }
 
-        .hero-area {
-            font-size: 0.86rem;
-            font-weight: 500;
-            color: var(--ink-sub);
-            margin-bottom: 16px;
-            padding-left: 12px;
-            border-left: 2px solid var(--accent);
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 48px;
+            align-items: center;
         }
 
         .hero-h1 {
-            font-size: clamp(1.65rem, 3.1vw, 2.5rem);
+            font-size: clamp(1.6rem, 2.8vw, 2.32rem);
             font-weight: 600;
             line-height: 1.38;
             letter-spacing: -0.015em;
             color: var(--ink-main);
-            margin-bottom: 18px;
-            max-width: 780px;
+            margin-bottom: 16px;
         }
 
         .hero-lead {
-            font-size: 1rem;
+            font-size: 0.98rem;
             color: var(--ink-sub);
-            max-width: 680px;
-            margin-bottom: 30px;
+            margin-bottom: 28px;
         }
 
         .hero-actions {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 20px;
-            padding-top: 24px;
+            padding-top: 22px;
             border-top: 1px solid var(--line);
         }
 
@@ -269,6 +266,25 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 20px;
+        }
+
+        .btn-consult-pill {
+            display: inline-block;
+            padding: 12px 28px;
+            background: linear-gradient(45deg, #ff6600, #ff8f00);
+            color: var(--bg-white);
+            border-radius: 50px;
+            font-size: 0.94rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 102, 0, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .btn-consult-pill:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 102, 0, 0.35);
         }
 
         .btn-primary {
@@ -288,6 +304,8 @@
         }
 
         .link-underline {
+            display: inline-block;
+            width: fit-content;
             font-size: 0.9rem;
             font-weight: 500;
             color: var(--ink-main);
@@ -302,8 +320,19 @@
         }
 
         .hero-avail-line {
+            margin-bottom: 14px;
             font-size: 0.88rem;
             color: var(--ink-sub);
+            text-align: left;
+        }
+
+        .hero-visual img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
         }
 
         .status-ok { color: #047857; font-weight: 600; }
@@ -445,94 +474,10 @@
         }
 
         /* =========================================
-           4. Profile & YouTube
-        ========================================= */
-        .profile-sec {
-            background-color: var(--bg-subtle);
-            padding: 80px 36px;
-            border-bottom: 1px solid var(--line);
-        }
-
-        .profile-grid {
-            display: grid;
-            grid-template-columns: 240px 1fr;
-            gap: 32px;
-            margin-top: 28px;
-            padding: 26px 0;
-            border-top: 1px solid var(--line-strong);
-            border-bottom: 1px solid var(--line-strong);
-            align-items: start;
-        }
-
-        .profile-name {
-            font-size: 1.12rem;
-            font-weight: 600;
-            color: var(--ink-main);
-            margin-bottom: 4px;
-        }
-
-        .profile-role {
-            font-size: 0.84rem;
-            color: var(--ink-muted);
-        }
-
-        .profile-bio {
-            font-size: 0.92rem;
-            color: var(--ink-sub);
-            line-height: 1.85;
-            margin-bottom: 14px;
-        }
-
-        .profile-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .yt-row {
-            margin-top: 32px;
-            display: grid;
-            grid-template-columns: 320px 1fr;
-            gap: 32px;
-            align-items: center;
-            background: var(--bg-white);
-            border: 1px solid var(--line);
-            padding: 20px;
-        }
-
-        .yt-row img {
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            object-fit: cover;
-        }
-
-        .yt-row h3 {
-            font-size: 1.08rem;
-            font-weight: 600;
-            margin-bottom: 6px;
-            color: var(--ink-main);
-        }
-
-        .yt-row p {
-            font-size: 0.89rem;
-            color: var(--ink-sub);
-            margin-bottom: 10px;
-        }
-
-        .yt-stats {
-            font-size: 0.86rem;
-            color: var(--ink-main);
-            margin-bottom: 14px;
-            padding: 8px 12px;
-            background: var(--bg-subtle);
-            border-left: 2px solid var(--accent);
-        }
-
-        /* =========================================
-           5. Pricing & Availability
+           4. Pricing & Availability (Before Profile)
         ========================================= */
         .pricing-sec {
-            background-color: var(--bg-white);
+            background-color: var(--bg-subtle);
             padding: 80px 36px;
             border-bottom: 1px solid var(--line);
         }
@@ -606,6 +551,7 @@
         .avail-table {
             width: 100%;
             border-collapse: collapse;
+            background: var(--bg-white);
             border: 1px solid var(--line);
         }
 
@@ -620,8 +566,92 @@
         .avail-table th {
             font-size: 0.78rem;
             color: var(--ink-sub);
-            background: var(--bg-subtle);
+            background: #F1F5F9;
             font-weight: 600;
+        }
+
+        /* =========================================
+           5. Profile & YouTube (After Pricing)
+        ========================================= */
+        .profile-sec {
+            background-color: var(--bg-white);
+            padding: 80px 36px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 32px;
+            margin-top: 28px;
+            padding: 26px 0;
+            border-top: 1px solid var(--line-strong);
+            border-bottom: 1px solid var(--line-strong);
+            align-items: start;
+        }
+
+        .profile-name {
+            font-size: 1.12rem;
+            font-weight: 600;
+            color: var(--ink-main);
+            margin-bottom: 4px;
+        }
+
+        .profile-role {
+            font-size: 0.84rem;
+            color: var(--ink-muted);
+        }
+
+        .profile-bio {
+            font-size: 0.92rem;
+            color: var(--ink-sub);
+            line-height: 1.85;
+            margin-bottom: 14px;
+        }
+
+        .profile-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .yt-row {
+            margin-top: 32px;
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 32px;
+            align-items: center;
+            background: var(--bg-subtle);
+            border: 1px solid var(--line);
+            padding: 20px;
+        }
+
+        .yt-row img {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+        }
+
+        .yt-row h3 {
+            font-size: 1.08rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--ink-main);
+        }
+
+        .yt-row p {
+            font-size: 0.89rem;
+            color: var(--ink-sub);
+            margin-bottom: 10px;
+        }
+
+        .yt-stats {
+            font-size: 0.86rem;
+            color: var(--ink-main);
+            margin-bottom: 14px;
+            padding: 8px 12px;
+            background: var(--bg-white);
+            border-left: 2px solid var(--accent);
         }
 
         .notes-grid {
@@ -788,6 +818,7 @@
            Responsive
         ========================================= */
         @media (max-width: 900px) {
+            .hero-grid,
             .menu-item,
             .features-grid,
             .profile-grid,
@@ -817,6 +848,11 @@
                 padding: 92px 18px 52px;
             }
 
+            .hero-h1 {
+                font-size: clamp(1.12rem, 5.1vw, 1.32rem);
+                white-space: nowrap;
+            }
+
             .menus-sec,
             .features-sec,
             .profile-sec,
@@ -836,7 +872,8 @@
                 align-items: stretch;
             }
 
-            .btn-primary {
+            .btn-primary,
+            .btn-consult-pill {
                 text-align: center;
             }
 
@@ -874,8 +911,8 @@
         <nav class="header-nav" aria-label="メインナビゲーション">
             <a href="#menus">対応業務</a>
             <a href="#features">特徴</a>
-            <a href="#profile">担当・YouTube</a>
             <a href="#pricing">料金・受付状況</a>
+            <a href="#profile">代表者・YouTube</a>
             <a href="#contact" class="nav-cta">無料相談</a>
         </nav>
         <button class="mobile-toggle" id="mobileToggle" aria-label="メニューを開く">
@@ -889,28 +926,35 @@
     <div class="mobile-drawer" id="mobileDrawer">
         <a href="#menus">対応業務</a>
         <a href="#features">特徴</a>
-        <a href="#profile">担当・YouTube</a>
         <a href="#pricing">料金・受付状況</a>
+        <a href="#profile">代表者・YouTube</a>
         <a href="#contact">無料相談</a>
         <a href="about.html">会社概要</a>
         <a href="index.html">Hovvy トップ</a>
     </div>
 
-    <!-- 1. Hero -->
+    <!-- 1. Hero (2-Column) -->
     <section class="hero-sec" aria-label="サービス概要">
         <div class="wrap">
-            <h1 class="hero-h1">中小企業のAIエージェント導入設計</h1>
-            <p class="hero-lead">
-                業務フローの整理からAIエージェントの構築・毎月の運用までを一貫して担当します。ツールを導入して終わりにせず、現場で動き続ける仕組みを整えます。
-            </p>
-            <div class="hero-actions">
-                <div class="hero-cta-row">
-                    <a href="#contact" class="btn-primary">無料相談を申し込む</a>
-                    <a href="#menus" class="link-underline">対応業務を見る</a>
+            <div class="hero-grid">
+                <div>
+                    <h1 class="hero-h1">中小企業のAIエージェント導入設計</h1>
+                    <p class="hero-lead">
+                        業務フローの整理からAIエージェントの構築・毎月の運用までを一貫して担当します。ツールを導入して終わりにせず、現場で動き続ける仕組みを整えます。
+                    </p>
+                    <div class="hero-actions">
+                        <p class="hero-avail-line">
+                            新規受付状況：12月 <span class="status-warn">△</span> ／ 1月 <span class="status-ok">〇</span> ／ 2月 <span class="status-ok">〇</span>
+                        </p>
+                        <div class="hero-cta-row">
+                            <a href="#contact" class="btn-consult-pill">無料相談を申し込む</a>
+                            <a href="#menus" class="link-underline">対応業務を見る</a>
+                        </div>
+                    </div>
                 </div>
-                <p class="hero-avail-line">
-                    新規受付状況：12月 <span class="status-warn">△</span> ／ 1月 <span class="status-ok">〇</span> ／ 2月 <span class="status-ok">〇</span>
-                </p>
+                <div class="hero-visual">
+                    <img src="images/ai_design/hero_photo.jpg" alt="朝の光が差し込む落ち着いたオフィスデスク">
+                </div>
             </div>
         </div>
     </section>
@@ -1012,44 +1056,7 @@
         </div>
     </section>
 
-    <!-- 4. Profile & YouTube -->
-    <section class="profile-sec" id="profile">
-        <div class="wrap">
-            <h2 class="sec-title">担当プロフィール・発信メディア</h2>
-
-            <div class="profile-grid">
-                <div>
-                    <h3 class="profile-name">松本 和也</h3>
-                    <p class="profile-role">hovvy 代表 ｜ 博士（工学）</p>
-                </div>
-                <div>
-                    <p class="profile-bio">
-                        大手医療機器メーカーの中央研究所にて約7年間研究開発を主導したのち、ヘルスケアデータ解析を経て2025年にhovvyを設立。現在は介護事業会社の取締役として現場の業務自動化を実践する傍ら、米国先端AI開発プロジェクトにも参画しています。また、自動収集・定期更新基盤を含むWebサービス7サイトとAndroidアプリ6本を個人で設計・運用しています。
-                    </p>
-                    <div class="profile-links">
-                        <a href="about.html" class="link-underline">詳しい経歴を見る</a>
-                        <a href="index.html#apps" class="link-underline">制作物一覧を見る</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="yt-row">
-                <img src="images/media/yt_ai_design_thumb.jpg" alt="失敗しない中小企業のAI導入設計">
-                <div>
-                    <h3>YouTube「失敗しない中小企業のAI導入設計」</h3>
-                    <p>ツール選びではなく、現場の業務構造の設計から考えるAI導入の進め方を解説しています。</p>
-                    <p class="yt-stats" id="ytStats">
-                        チャンネル総視聴時間：<strong id="ytWatchHours">40.7時間</strong>（公開動画 <span id="ytVideoCount">24</span>本 ／ <span id="ytUpdatedAt">2026-12-07</span>時点）
-                    </p>
-                    <a href="https://www.youtube.com/channel/UCJC_vRUZXEm03OO4UBYGkSA" target="_blank" rel="noopener noreferrer" class="link-underline">
-                        YouTubeチャンネルを見る
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 5. Pricing & Availability -->
+    <!-- 4. Pricing & Availability -->
     <section class="pricing-sec" id="pricing">
         <div class="wrap">
             <h2 class="sec-title">料金・新規受付状況</h2>
@@ -1130,6 +1137,43 @@
                     法人・事業者様を対象とし、事前ヒアリングおよび個別業務委託契約（準委任）の締結後に着手します。
                 </li>
             </ul>
+        </div>
+    </section>
+
+    <!-- 5. Representative & YouTube -->
+    <section class="profile-sec" id="profile">
+        <div class="wrap">
+            <h2 class="sec-title">代表者・発信メディア</h2>
+
+            <div class="profile-grid">
+                <div>
+                    <h3 class="profile-name">松本 和也</h3>
+                    <p class="profile-role">hovvy 代表 ｜ 博士（工学）</p>
+                </div>
+                <div>
+                    <p class="profile-bio">
+                        大手医療機器メーカーの中央研究所にて約7年間研究開発を主導したのち、ヘルスケアデータ解析を経て2025年にhovvyを設立。現在は介護事業会社の取締役として現場の業務自動化を実践する傍ら、米国先端AI開発プロジェクトにも参画しています。また、自動収集・定期更新基盤を含むWebサービス7サイトとAndroidアプリ6本を個人で設計・運用しています。
+                    </p>
+                    <div class="profile-links">
+                        <a href="about.html" class="link-underline">詳しい経歴を見る</a>
+                        <a href="index.html#apps" class="link-underline">制作物一覧を見る</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="yt-row">
+                <img src="images/media/yt_ai_design_thumb.jpg" alt="失敗しない中小企業のAI導入設計">
+                <div>
+                    <h3>YouTube「失敗しない中小企業のAI導入設計」</h3>
+                    <p>ツール選びではなく、現場の業務構造の設計から考えるAI導入の進め方を解説しています。</p>
+                    <p class="yt-stats" id="ytStats">
+                        チャンネル総視聴時間：<strong id="ytWatchHours">40.7時間</strong>（公開動画 <span id="ytVideoCount">24</span>本 ／ <span id="ytUpdatedAt">2026-12-07</span>時点）
+                    </p>
+                    <a href="https://www.youtube.com/channel/UCJC_vRUZXEm03OO4UBYGkSA" target="_blank" rel="noopener noreferrer" class="link-underline">
+                        YouTubeチャンネルを見る
+                    </a>
+                </div>
+            </div>
         </div>
     </section>
 
