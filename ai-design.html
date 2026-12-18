@@ -1217,7 +1217,7 @@
                     <h3>YouTube「失敗しない中小企業のAI導入設計」</h3>
                     <p>ツール選びではなく、現場の業務構造の設計から考えるAI導入の進め方を解説しています。</p>
                     <p class="yt-stats" id="ytStats">
-                        チャンネル総視聴時間：<strong id="ytWatchHours">19.2時間</strong>（公開動画 <span id="ytVideoCount">27</span>本 ／ <span id="ytUpdatedAt">2026-12-18</span>時点）
+                        運営YouTubeチャンネル総視聴時間：<strong id="ytWatchHours">78.7時間</strong>（<span id="ytUpdatedAt">2026-12-18</span>時点）
                     </p>
                     <a href="https://www.youtube.com/channel/UCJC_vRUZXEm03OO4UBYGkSA" target="_blank" rel="noopener noreferrer" class="link-underline">
                         YouTubeチャンネルを見る
@@ -1336,13 +1336,12 @@
                 .then(data => {
                     if (!data) return;
                     if (typeof data.watch_hours === 'number') {
-                        document.getElementById('ytWatchHours').textContent = data.watch_hours.toFixed(1) + '時間';
-                    }
-                    if (typeof data.video_count === 'number') {
-                        document.getElementById('ytVideoCount').textContent = String(data.video_count);
+                        const wh = document.getElementById('ytWatchHours');
+                        if (wh) wh.textContent = data.watch_hours.toFixed(1) + '時間';
                     }
                     if (data.updated_at) {
-                        document.getElementById('ytUpdatedAt').textContent = data.updated_at;
+                        const ua = document.getElementById('ytUpdatedAt');
+                        if (ua) ua.textContent = data.updated_at;
                     }
                 })
                 .catch(() => {});
