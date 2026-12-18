@@ -701,6 +701,49 @@
             max-width: 740px;
         }
 
+        .diag-cta-band {
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .diag-cta-band p {
+            font-size: 0.9rem;
+            color: var(--ink-sub);
+        }
+
+        .diag-direct-box {
+            background: var(--bg-white);
+            border-left: 3px solid var(--accent);
+            padding: 24px 28px;
+            max-width: 740px;
+            margin-bottom: 28px;
+        }
+
+        .diag-direct-box h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--ink-main);
+            margin-bottom: 6px;
+        }
+
+        .diag-direct-box p {
+            font-size: 0.9rem;
+            color: var(--ink-sub);
+            margin-bottom: 16px;
+        }
+
+        .contact-sub-note {
+            font-size: 0.86rem;
+            color: var(--ink-sub);
+            margin-bottom: 14px;
+        }
+
         .form-group {
             margin-bottom: 20px;
         }
@@ -913,7 +956,7 @@
             <a href="#features">特徴</a>
             <a href="#pricing">料金・受付状況</a>
             <a href="#profile">代表者・YouTube</a>
-            <a href="#contact" class="nav-cta">無料相談</a>
+            <a href="https://room.hovvy.dev/room.html" class="nav-cta">AI無料診断</a>
         </nav>
         <button class="mobile-toggle" id="mobileToggle" aria-label="メニューを開く">
             <span></span>
@@ -928,7 +971,8 @@
         <a href="#features">特徴</a>
         <a href="#pricing">料金・受付状況</a>
         <a href="#profile">代表者・YouTube</a>
-        <a href="#contact">無料相談</a>
+        <a href="https://room.hovvy.dev/room.html">AI無料診断</a>
+        <a href="#contact">フォーム相談</a>
         <a href="about.html">会社概要</a>
         <a href="index.html">Hovvy トップ</a>
     </div>
@@ -944,10 +988,11 @@
                     </p>
                     <div class="hero-actions">
                         <p class="hero-avail-line">
-                            新規受付状況：12月 <span class="status-warn">△</span> ／ 1月 <span class="status-ok">〇</span> ／ 2月 <span class="status-ok">〇</span>
+                            新規受付状況：12月 <span class="status-warn">△</span> ／ 1月 <span class="status-ok">〇</span> ／ 2月 <span class="status-ok">〇</span><br>
+                            <span style="font-size: 0.82rem; color: var(--ink-muted);">受付AIが約1分でご案内 ／ 正式なお見積りは担当者がメールで回答</span>
                         </p>
                         <div class="hero-cta-row">
-                            <a href="#contact" class="btn-consult-pill">無料相談を申し込む</a>
+                            <a href="https://room.hovvy.dev/room.html" class="btn-consult-pill">AI無料診断をはじめる →</a>
                             <a href="#menus" class="link-underline">対応業務を見る</a>
                         </div>
                     </div>
@@ -1022,6 +1067,11 @@
                     <h3>その他業務の自動化・ホームページ制作</h3>
                     <p>上記以外のバックオフィス自動化や、ホームページ制作・リニューアルもご相談いただけます。</p>
                 </div>
+            </div>
+
+            <div class="diag-cta-band">
+                <p>経理・労務・人事などの事務作業について、受付AIが約1分でお見積り相談をご案内します（面談不要）。</p>
+                <a href="https://room.hovvy.dev/room.html" class="btn-consult-pill">AI無料診断をはじめる →</a>
             </div>
         </div>
     </section>
@@ -1167,7 +1217,7 @@
                     <h3>YouTube「失敗しない中小企業のAI導入設計」</h3>
                     <p>ツール選びではなく、現場の業務構造の設計から考えるAI導入の進め方を解説しています。</p>
                     <p class="yt-stats" id="ytStats">
-                        チャンネル総視聴時間：<strong id="ytWatchHours">40.7時間</strong>（公開動画 <span id="ytVideoCount">24</span>本 ／ <span id="ytUpdatedAt">2026-12-07</span>時点）
+                        チャンネル総視聴時間：<strong id="ytWatchHours">19.2時間</strong>（公開動画 <span id="ytVideoCount">27</span>本 ／ <span id="ytUpdatedAt">2026-12-18</span>時点）
                     </p>
                     <a href="https://www.youtube.com/channel/UCJC_vRUZXEm03OO4UBYGkSA" target="_blank" rel="noopener noreferrer" class="link-underline">
                         YouTubeチャンネルを見る
@@ -1181,12 +1231,20 @@
     <section class="contact-sec" id="contact">
         <div class="wrap">
             <div class="contact-head">
-                <h2 class="sec-title">無料オンライン相談</h2>
+                <h2 class="sec-title">無料診断・ご相談</h2>
                 <p class="sec-lead">
-                    まずはオンライン会議で、現在の業務の流れやお困りの点をヒアリングします。その上で、AIエージェントで自動化できる範囲と概算時間をお伝えします。1〜2営業日以内にご返信します。
+                    まずはチャット形式の無料診断（最短1分・面談不要）で、自動化の方向性をご確認ください。診断内容をもとに、担当者が通常1〜2営業日以内に正式なお見積りをメールでお送りします。
                 </p>
                 <p class="contact-ban">※営業・セールス・勧誘目的での送信はお断りしています。</p>
             </div>
+
+            <div class="diag-direct-box">
+                <h3>まずは受付AIによる無料診断へ（おすすめ・約1分）</h3>
+                <p>受付AIの簡単な質問に答えるだけで、面談不要で正式なお見積りまで進められます。</p>
+                <a href="https://room.hovvy.dev/room.html" class="btn-consult-pill">AI無料診断をはじめる →</a>
+            </div>
+
+            <p class="contact-sub-note">Googleアカウントをお持ちでない方、またはフォームから直接ご相談されたい方は下記より送信してください。</p>
 
             <div class="contact-form-box">
                 <form id="contactForm">
